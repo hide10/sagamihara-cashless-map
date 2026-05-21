@@ -1,0 +1,10 @@
+{
+  "total": 6222,
+  "area_counts": {
+    "中央区": 2430,
+    "南区": 2296,
+    "緑区": 1496
+  },
+  "duplicate_groups": 2,
+  "duplicate_rows": 2
+}

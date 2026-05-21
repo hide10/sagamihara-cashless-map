@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>相模原キャッシュレス対象店舗マップ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="panel" aria-label="店舗検索">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Sagamihara cashless campaign</p>
+          <h1>対象店舗マップ</h1>
+        </div>
+        <div class="total-box">
+          <span id="visibleCount">0</span>
+          <small>/ 6,222</small>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="検索条件">
+        <label class="search-field">
+          <span>店名・住所</span>
+          <input id="keyword" type="search" autocomplete="off" placeholder="例: 相模大野 カフェ">
+        </label>
+
+        <div class="filter-group">
+          <p>区</p>
+          <div id="areaFilters" class="segmented"></div>
+        </div>
+
+        <div class="filter-group">
+          <p>業種</p>
+          <div id="categoryFilters" class="chip-grid"></div>
+        </div>
+
+        <div class="filter-group">
+          <p>決済</p>
+          <div id="paymentFilters" class="chip-grid"></div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-group">
+            <p>還元率</p>
+            <div id="percentFilters" class="segmented compact"></div>
+          </div>
+          <button id="resetButton" class="reset-button" type="button">リセット</button>
+        </div>
+      </section>
+
+      <section class="selected-area" aria-live="polite">
+        <div>
+          <span class="label">選択エリア</span>
+          <strong id="selectedAddress">すべて</strong>
+        </div>
+        <button id="clearAddressButton" type="button">解除</button>
+      </section>
+
+      <section class="list-wrap" aria-label="店舗一覧">
+        <div id="storeList" class="store-list"></div>
+      </section>
+    </aside>
+
+    <section class="map-wrap" aria-label="地図">
+      <div id="map"></div>
+      <div class="map-note">
+        <strong>町名代表点</strong>
+        <span>ピンは店舗ごとの正確な位置ではなく、住所欄の町名を代表する地点です。</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="./stores-map-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

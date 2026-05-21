@@ -1,0 +1,379 @@
+:root {
+  --bg: #f6f3ed;
+  --panel: #fffdf8;
+  --ink: #1e2528;
+  --muted: #667174;
+  --line: #ded8cd;
+  --accent: #0b6e69;
+  --accent-ink: #ffffff;
+  --warm: #d65a31;
+  --soft: #e8f0ed;
+  --shadow: 0 18px 50px rgba(31, 45, 48, 0.16);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.panel {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 24px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.total-box {
+  min-width: 96px;
+  padding-top: 3px;
+  text-align: right;
+}
+
+.total-box span {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.total-box small {
+  color: var(--muted);
+}
+
+.controls {
+  display: grid;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-field {
+  display: grid;
+  gap: 7px;
+}
+
+.search-field span,
+.filter-group p,
+.selected-area .label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.search-field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+}
+
+.search-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(11, 110, 105, 0.16);
+}
+
+.filter-group {
+  display: grid;
+  gap: 8px;
+}
+
+.segmented,
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filter-chip {
+  min-height: 34px;
+  padding: 0 11px;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.filter-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.reset-button,
+.selected-area button {
+  height: 34px;
+  padding: 0 12px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.selected-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 24px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.selected-area strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.list-wrap {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 14px 16px 20px 24px;
+}
+
+.store-list {
+  display: grid;
+  gap: 10px;
+}
+
+.store-item {
+  padding: 12px 12px 11px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+
+.store-item h2 {
+  margin: 0 0 7px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.store-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.store-meta span {
+  padding: 3px 7px;
+  color: var(--muted);
+  background: #f7f5f0;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.store-address {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.store-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.store-actions button,
+.store-actions a {
+  min-height: 32px;
+  padding: 7px 9px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.store-actions a {
+  color: #ffffff;
+  background: var(--warm);
+  border-color: var(--warm);
+}
+
+.empty {
+  padding: 28px 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.map-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+#map {
+  width: 100%;
+  height: 100vh;
+}
+
+.map-note {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 500;
+  max-width: 360px;
+  padding: 11px 13px;
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(31, 45, 48, 0.13);
+}
+
+.map-note strong,
+.map-note span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.area-marker {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  background: var(--accent);
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(31, 45, 48, 0.3);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.popup-title {
+  margin: 0 0 4px;
+  font-weight: 800;
+}
+
+.popup-sub {
+  margin: 0 0 8px;
+  color: #516063;
+  font-size: 12px;
+}
+
+.popup-button {
+  min-height: 30px;
+  padding: 0 10px;
+  color: #ffffff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(54vh, 58vh) minmax(42vh, auto);
+  }
+
+  .panel {
+    order: 2;
+    min-height: 42vh;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+
+  .map-wrap {
+    order: 1;
+    min-height: 54vh;
+  }
+
+  #map {
+    height: 58vh;
+  }
+
+  .panel-header,
+  .controls,
+  .selected-area {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .list-wrap {
+    max-height: 48vh;
+    padding-left: 16px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .map-note {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+  }
+}
